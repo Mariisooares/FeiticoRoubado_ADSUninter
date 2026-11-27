@@ -16,6 +16,8 @@ fundo_torre.png        960 x 528
 suspeito1.png          72 x 72   (Lorde Corvane Draemir)
 suspeito2.png          72 x 72   (Lady Isolde Vasthorn)
 suspeito3.png          72 x 72   (Mestre Aldric Penhaven)
+suspeito4.png          72 x 72   (Irmã Maelis Thornwood)
+suspeito5.png          72 x 72   (Sir Bram Kestrel)
 
 As imagens são redimensionadas automaticamente.
 Sugestões de sites gratuitos: kenney.nl, itch.io (filtro "free"), opengameart.org

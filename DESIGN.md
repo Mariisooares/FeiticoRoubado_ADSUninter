@@ -22,21 +22,30 @@ Plataforma 2D com ação (feitiços) e uma etapa final de dedução (detetive).
 1. **Menu** (título + controles) → **História** → 3 salas → **Salão do Conselho** (acusação).
 2. Cada sala tem **1 pista** e uma **porta selada**, que só abre depois de a pista ser examinada.
 
-| Sala | Pista revela | Desafios |
-|---|---|---|
-| Biblioteca Proibida | Cor da cera do lacre | Diabretes, morcego, espinhos |
-| Masmorra das Relíquias | Mão usada pelo ladrão | Abismos, mais inimigos |
-| Torre do Observatório | Vestígio deixado na fuga | Gárgulas que cospem fogo |
+| Sala | Desafios |
+|---|---|
+| Biblioteca Proibida | Diabretes, morcego, espinhos |
+| Masmorra das Relíquias | Abismos, mais inimigos |
+| Torre do Observatório | Gárgulas que cospem fogo |
 
 ## Mistério
-O culpado é **sorteado a cada partida** entre 3 suspeitos. Cada pista revela uma
-característica do culpado; o jogador cruza as pistas com as fichas dos suspeitos.
+A cada partida o jogo sorteia:
+1. o **culpado**, entre 5 suspeitos;
+2. **quais 3 tipos de pista** aparecem e em qual sala, entre 6 tipos possíveis;
+3. o **texto** que descreve cada pista (2 versões por tipo).
 
-| Suspeito | Lacre | Mão | Vestígio |
-|---|---|---|---|
-| Lorde Corvane Draemir (alquimista) | cera negra | esquerda | pó de ouro |
-| Lady Isolde Vasthorn (herdeira) | cera negra | direita | cinzas de sálvia |
-| Mestre Aldric Penhaven (bibliotecário) | cera vermelha | esquerda | cinzas de sálvia |
+O sorteio garante que as 3 pistas juntas apontem para um único suspeito. Cada
+característica é compartilhada por 2 ou 3 suspeitos, então nenhuma pista sozinha
+revela o culpado: o jogador precisa cruzar as pistas com as fichas. Na acusação,
+as fichas mostram só as características descobertas na partida.
+
+| Suspeito | Lacre | Mão | Vestígio | Perfume | Calçado | Familiar |
+|---|---|---|---|---|---|---|
+| Lorde Corvane Draemir (alquimista) | negra | esquerda | pó de ouro | enxofre | botas de couro | corvo |
+| Lady Isolde Vasthorn (herdeira) | negra | direita | cinzas de sálvia | lavanda | sandálias | gato |
+| Mestre Aldric Penhaven (bibliotecário) | vermelha | esquerda | cinzas de sálvia | lavanda | sandálias | corvo |
+| Irmã Maelis Thornwood (curandeira) | vermelha | direita | pó de ouro | lavanda | botas de couro | gato |
+| Sir Bram Kestrel (capitão da guarda) | vermelha | direita | cinzas de sálvia | enxofre | botas de couro | corvo |
 
 ## Condições
 - **Vitória:** passar pelas 3 salas e acusar o suspeito certo.

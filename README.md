@@ -23,6 +23,6 @@ Dê dois cliques em `build.bat` (ou rode-o no terminal). Ele cria:
 | `main.py` | Laço principal, estados (menu, jogo, acusação, fim) e telas |
 | `entidades.py` | Jogador, inimigos, feitiços, pista e porta |
 | `fases.py` | Mapas das 3 salas (texto) e desenho do cenário |
-| `misterio.py` | Suspeitos, sorteio do culpado e textos das pistas |
+| `misterio.py` | Suspeitos, tipos de pista e sorteio do mistério de cada partida |
 | `recursos.py` | Caminhos relativos e carregamento de imagens e sons |
 | `config.py` | Constantes: janela, física, regras e cores |

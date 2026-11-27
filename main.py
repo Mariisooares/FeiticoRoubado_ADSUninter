@@ -20,7 +20,7 @@ HISTORIA = (
     "ao amanhecer.",
     "Você, aprendiz de mago e investigador da Ordem, deve vasculhar a Biblioteca, a "
     "Masmorra e a Torre em busca de pistas. Depois, acuse o traidor diante do Conselho.",
-    "Três suspeitos. Uma noite. Nenhum erro permitido.",
+    "Cinco suspeitos. Uma noite. Nenhum erro permitido.",
 )
 
 CONTROLES = [
@@ -47,6 +47,8 @@ class Jogo:
         self.fonte = pygame.font.SysFont(FONTE, 22)
         self.fonte_pequena = pygame.font.SysFont(FONTE, 17)
         self.fonte_negrito = pygame.font.SysFont(FONTE, 18, bold=True)
+        self.fonte_mini = pygame.font.SysFont(FONTE, 15)
+        self.fonte_mini_negrito = pygame.font.SysFont(FONTE, 15, bold=True)
         self.sons = Sons()
         self.sons.tocar_musica()
 
@@ -87,8 +89,8 @@ class Jogo:
         if not pista.coletada and jogador.colliderect(pista.rect.inflate(40, 40)):
             pista.coletada = True
             porta.aberta = True
-            self.misterio.registrar(self.fase.atributo)
-            self.texto_pista = self.misterio.texto_pista(self.fase.atributo)
+            self.misterio.registrar(self.indice_fase)
+            self.texto_pista = self.misterio.texto_pista(self.indice_fase, self.fase.lugar)
             self.sons.tocar("pista")
             self.estado = "pista"
         elif jogador.colliderect(porta.rect):
@@ -456,23 +458,24 @@ class Jogo:
         self.escrever("Salão do Conselho", self.fonte_grande, DOURADO, (LARGURA // 2, 34))
         self.escrever("Quem roubou o grimório?", self.fonte, COR_TEXTO, (LARGURA // 2, 70))
 
-        caderno = pygame.Rect(130, 92, LARGURA - 260, 96)
+        caderno = pygame.Rect(130, 88, LARGURA - 260, 100)
         self.painel(caderno)
         self.escrever("Caderno de investigação", self.fonte_negrito, DOURADO, (caderno.centerx, caderno.y + 16))
         for i, atributo in enumerate(self.misterio.encontradas):
             self.escrever("- " + self.misterio.resumo_pista(atributo), self.fonte_pequena, COR_TEXTO,
                           (caderno.centerx, caderno.y + 40 + i * 20))
 
-        largura, espaco = 280, 30
-        inicio_x = (LARGURA - (3 * largura + 2 * espaco)) // 2
+        quantidade = len(SUSPEITOS)
+        largura, espaco = 180, 6
+        inicio_x = (LARGURA - (quantidade * largura + (quantidade - 1) * espaco)) // 2
         for i, suspeito in enumerate(SUSPEITOS):
-            cartao = pygame.Rect(inicio_x + i * (largura + espaco), 205, largura, 260)
+            cartao = pygame.Rect(inicio_x + i * (largura + espaco), 204, largura, 270)
             escolhido = i == self.selecionado
             if escolhido:
                 cartao.y -= 8
             self.painel(cartao, borda=DOURADO if escolhido else (90, 85, 110), alpha=235)
             retrato = carregar_imagem(suspeito["imagem"], (72, 72))
-            centro = (cartao.centerx, cartao.y + 52)
+            centro = (cartao.centerx, cartao.y + 48)
             if retrato:
                 self.tela.blit(retrato, retrato.get_rect(center=centro))
             else:
@@ -480,11 +483,18 @@ class Jogo:
                 pygame.draw.circle(self.tela, COR_PELE, (centro[0], centro[1] + 4), 18)
                 pygame.draw.circle(self.tela, PRETO, (centro[0] - 6, centro[1] + 2), 2)
                 pygame.draw.circle(self.tela, PRETO, (centro[0] + 6, centro[1] + 2), 2)
-            self.escrever(suspeito["nome"], self.fonte_negrito, DOURADO if escolhido else COR_TEXTO,
-                          (cartao.centerx, cartao.y + 110))
-            self.escrever(suspeito["titulo"], self.fonte_pequena, (180, 175, 160), (cartao.centerx, cartao.y + 134))
-            for j, linha in enumerate(ficha(suspeito)):
-                self.escrever(linha, self.fonte_pequena, COR_TEXTO, (cartao.centerx, cartao.y + 172 + j * 26))
+            # nome e título podem ocupar duas linhas no cartão estreito
+            texto_largura = cartao.w - 12
+            y = self.escrever_paragrafo(suspeito["nome"], self.fonte_negrito,
+                                        DOURADO if escolhido else COR_TEXTO,
+                                        cartao.centerx, cartao.y + 104, texto_largura, espaco=1)
+            y = self.escrever_paragrafo(suspeito["titulo"], self.fonte_mini, (180, 175, 160),
+                                        cartao.centerx, y + 2, texto_largura, espaco=1)
+            pygame.draw.line(self.tela, (90, 85, 110), (cartao.x + 20, y + 2), (cartao.right - 20, y + 2))
+            y += 16
+            for linha in ficha(suspeito, self.misterio.encontradas):
+                y = self.escrever_paragrafo(linha, self.fonte_mini, COR_TEXTO, cartao.centerx, y,
+                                            texto_largura, espaco=1) + 4
 
         self.escrever("Setas - Escolher suspeito     ENTER - Acusar", self.fonte_negrito, BRANCO,
                       (LARGURA // 2, ALTURA - 26))

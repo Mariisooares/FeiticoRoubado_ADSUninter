@@ -12,7 +12,7 @@ from recursos import carregar_imagem
 FASES = [
     {
         "nome": "Biblioteca Proibida",
-        "atributo": "cera",
+        "lugar": "entre as estantes empoeiradas",   # onde a pista é achada
         "cor_fundo": (45, 32, 62),
         "cor_bloco": (115, 82, 60),
         "fundo": "fundo_biblioteca.png",
@@ -32,7 +32,7 @@ FASES = [
     },
     {
         "nome": "Masmorra das Relíquias",
-        "atributo": "mao",
+        "lugar": "junto à cela das relíquias",
         "cor_fundo": (24, 36, 42),
         "cor_bloco": (82, 88, 98),
         "fundo": "fundo_masmorra.png",
@@ -52,7 +52,7 @@ FASES = [
     },
     {
         "nome": "Torre do Observatório",
-        "atributo": "vestigio",
+        "lugar": "no parapeito da torre",
         "cor_fundo": (22, 26, 64),
         "cor_bloco": (98, 92, 125),
         "fundo": "fundo_torre.png",
@@ -84,7 +84,7 @@ class Fase:
         dados = FASES[indice]
         self.indice = indice
         self.nome = dados["nome"]
-        self.atributo = dados["atributo"]
+        self.lugar = dados["lugar"]
         self.cor_fundo = dados["cor_fundo"]
         self.cor_bloco = dados["cor_bloco"]
         self.solidos, self.espinhos, self.inimigos = [], [], []
