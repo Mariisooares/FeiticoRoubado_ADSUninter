@@ -1,0 +1,12 @@
+Coloque aqui os sons do jogo (opcional). Sem eles, o jogo roda mudo.
+
+musica.ogg     música de fundo (toca em loop)
+pulo.wav       pulo
+feitico.wav    lançar feitiço
+dano.wav       jogador levou dano
+pista.wav      pista encontrada
+inimigo.wav    inimigo derrotado
+vitoria.wav    vitória
+derrota.wav    derrota
+
+Sugestões de sites gratuitos: kenney.nl (Audio), opengameart.org, freesound.org, sfxr.me (gera efeitos)

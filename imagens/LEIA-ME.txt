@@ -1,0 +1,21 @@
+Coloque aqui as imagens PNG do jogo (opcional).
+Se um arquivo não existir, o jogo desenha uma versão provisória.
+
+Nome do arquivo        Tamanho usado no jogo
+mago.png               32 x 44   (personagem, olhando para a DIREITA)
+diabrete.png           36 x 36   (olhando para a direita)
+morcego.png            34 x 22
+gargula.png            40 x 44   (olhando para a direita)
+pista.png              28 x 28
+porta.png              48 x 96
+bloco.png              48 x 48   (bloco de pedra do cenário)
+fundo_menu.png         960 x 528
+fundo_biblioteca.png   960 x 528
+fundo_masmorra.png     960 x 528
+fundo_torre.png        960 x 528
+suspeito1.png          72 x 72   (Lorde Corvane Draemir)
+suspeito2.png          72 x 72   (Lady Isolde Vasthorn)
+suspeito3.png          72 x 72   (Mestre Aldric Penhaven)
+
+As imagens são redimensionadas automaticamente.
+Sugestões de sites gratuitos: kenney.nl, itch.io (filtro "free"), opengameart.org

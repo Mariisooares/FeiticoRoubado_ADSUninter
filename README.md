@@ -1,0 +1,28 @@
+# O Feitiço Roubado
+
+Demo de jogo 2D em Python + Pygame (pygame-ce). Veja o design completo em `DESIGN.md`.
+
+## Rodar pelo código
+```
+.venv\Scripts\python.exe main.py
+```
+Em outro PC, crie o ambiente antes:
+```
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install pygame-ce pyinstaller
+```
+
+## Gerar o .exe e o ZIP de entrega
+Dê dois cliques em `build.bat` (ou rode-o no terminal). Ele cria:
+- `dist\FeiticoRoubado.exe` com as pastas `imagens\` e `sons\` ao lado;
+- `FeiticoRoubado.zip`, que é o arquivo a ser entregue.
+
+## Estrutura
+| Arquivo | Conteúdo |
+|---|---|
+| `main.py` | Laço principal, estados (menu, jogo, acusação, fim) e telas |
+| `entidades.py` | Jogador, inimigos, feitiços, pista e porta |
+| `fases.py` | Mapas das 3 salas (texto) e desenho do cenário |
+| `misterio.py` | Suspeitos, sorteio do culpado e textos das pistas |
+| `recursos.py` | Caminhos relativos e carregamento de imagens e sons |
+| `config.py` | Constantes: janela, física, regras e cores |
