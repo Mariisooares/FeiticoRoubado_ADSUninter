@@ -15,11 +15,11 @@ from misterio import SUSPEITOS, Misterio, ficha
 from recursos import Sons, carregar_imagem
 
 HISTORIA = (
-    "Na véspera da coroação do jovem rei, o Grimório das Sete Chamas foi roubado "
-    "da Academia Arcana de Valdris. Sem ele, o feitiço que protege o reino se desfaz "
-    "ao amanhecer.",
-    "Você, aprendiz de mago e investigador da Ordem, deve vasculhar a Biblioteca, a "
-    "Masmorra e a Torre em busca de pistas. Depois, acuse o traidor diante do Conselho.",
+    "Na véspera da coroação do jovem rei Theodric, o Grimório das Sete Chamas foi roubado da Academia Arcana de Valdris."
+    " Sem ele, o feitiço que protege o reino se desfaz ao amanhecer.",
+    
+    "Você, aprendiz de mago e investigador da Ordem, deve vasculhar a Biblioteca, a Masmorra e a Torre em busca de pistas."
+    " Depois, acuse o traidor diante do Conselho.",
     "Cinco suspeitos. Uma noite. Nenhum erro permitido.",
 )
 
