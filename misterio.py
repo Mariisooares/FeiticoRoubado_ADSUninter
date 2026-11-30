@@ -109,7 +109,7 @@ class Misterio:
         random.shuffle(tipos)                  
         self.tipos_por_sala = tipos
         self.textos_por_sala = [random.choice(TIPOS_PISTA[t]["textos"]) for t in tipos]
-        self.encontradas = []                  # tipos de pista já descobertos
+        self.encontradas = []
 
     def registrar(self, sala):
         tipo = self.tipos_por_sala[sala]

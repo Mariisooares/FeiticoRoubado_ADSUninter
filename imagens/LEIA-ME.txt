@@ -6,9 +6,26 @@ mago.png               32 x 44   (personagem, olhando para a DIREITA)
 diabrete.png           36 x 36   (olhando para a direita)
 morcego.png            34 x 22
 gargula.png            40 x 44   (olhando para a direita)
+fantasma.png           34 x 40   (olhando para a direita)
+armadura.png           36 x 46   (olhando para a direita)
+golem.png              64 x 80   (chefe, olhando para a direita)
+pedra.png              18 x 18   (pedra arremessada pelo chefe)
 pista.png              28 x 28
+bau.png                40 x 32   (baú fechado)
+bau_aberto.png         40 x 32
+chave.png              30 x 16
+cristal.png            18 x 22
+vela.png               20 x 40   (apagada)
+vela_acesa.png         20 x 40
+alavanca.png           32 x 36   (para a esquerda)
+alavanca_puxada.png    32 x 36   (para a direita)
+grade.png              48 x 48
+plataforma.png         48 x 24   (um pedaço da plataforma móvel)
+bloco_fragil.png       48 x 48   (bloco rachado que desmorona)
+mola.png               40 x 18
+estalactite.png        24 x 40
 porta.png              48 x 96
-bloco.png              48 x 48   (bloco de pedra do cenário)
+bloco.png              48 x 48   (bloco de pedra; vale para as 3 salas)
 fundo_menu.png         960 x 528
 fundo_biblioteca.png   960 x 528
 fundo_masmorra.png     960 x 528
@@ -18,6 +35,9 @@ suspeito2.png          72 x 72   (Lady Isolde Vasthorn)
 suspeito3.png          72 x 72   (Mestre Aldric Penhaven)
 suspeito4.png          72 x 72   (Irmã Maelis Thornwood)
 suspeito5.png          72 x 72   (Sir Bram Kestrel)
+
+Atenção: um fundo_<sala>.png substitui o fundo em camadas (parallax) daquela sala,
+e o bloco.png deixa as 3 salas com o mesmo bloco.
 
 As imagens são redimensionadas automaticamente.
 Sugestões de sites gratuitos: kenney.nl, itch.io (filtro "free"), opengameart.org

@@ -1,9 +1,3 @@
-"""Carregamento de imagens e sons usando caminhos RELATIVOS à pasta do jogo.
-
-Funciona tanto rodando o main.py quanto o .exe gerado pelo PyInstaller:
-no .exe, as pastas "imagens" e "sons" devem ficar ao lado do executável.
-Se um arquivo não existir, o jogo continua funcionando com desenhos/sem som.
-"""
 import os
 import sys
 
@@ -11,7 +5,7 @@ import pygame
 
 
 def pasta_base():
-    if getattr(sys, "frozen", False):          # rodando como .exe
+    if getattr(sys, "frozen", False):
         return os.path.dirname(sys.executable)
     return os.path.dirname(os.path.abspath(__file__))
 
@@ -24,7 +18,6 @@ _cache_imagens = {}
 
 
 def carregar_imagem(nome, tamanho=None):
-    """Retorna a imagem de imagens/<nome> ou None se ela não existir."""
     chave = (nome, tamanho)
     if chave not in _cache_imagens:
         caminho = caminho_recurso("imagens", nome)
@@ -46,10 +39,22 @@ class Sons:
         "inimigo": "inimigo.wav",
         "vitoria": "vitoria.wav",
         "derrota": "derrota.wav",
+        "cristal": "cristal.wav",
+        "vida": "vida.wav",
+        "mola": "mola.wav",
+        "desmoronar": "desmoronar.wav",
+        "checkpoint": "checkpoint.wav",
+        "chave": "chave.wav",
+        "bau": "bau.wav",
+        "alavanca": "alavanca.wav",
+        "fogo": "fogo.wav",
+        "pedra": "pedra.wav",
+        "chefe": "chefe.wav",
     }
 
     def __init__(self):
         self.efeitos = {}
+        self.musica_atual = None
         self.ativo = pygame.mixer.get_init() is not None
         if not self.ativo:
             return
@@ -65,8 +70,11 @@ class Sons:
             som.play()
 
     def tocar_musica(self, arquivo="musica.ogg", volume=0.35):
+        if not self.ativo or arquivo == self.musica_atual:
+            return
         caminho = caminho_recurso("sons", arquivo)
-        if self.ativo and os.path.exists(caminho):
+        if os.path.exists(caminho):
             pygame.mixer.music.load(caminho)
             pygame.mixer.music.set_volume(volume)
             pygame.mixer.music.play(-1)
+            self.musica_atual = arquivo

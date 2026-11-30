@@ -1,12 +1,24 @@
 Coloque aqui os sons do jogo (opcional). Sem eles, o jogo roda mudo.
 
-musica.ogg     música de fundo (toca em loop)
-pulo.wav       pulo
-feitico.wav    lançar feitiço
-dano.wav       jogador levou dano
-pista.wav      pista encontrada
-inimigo.wav    inimigo derrotado
-vitoria.wav    vitória
-derrota.wav    derrota
+musica.ogg       música de fundo (toca em loop)
+chefe.ogg        música da luta contra o Guardião de Pedra (loop)
+pulo.wav         pulo
+feitico.wav      lançar feitiço
+dano.wav         jogador levou dano
+pista.wav        pista encontrada
+inimigo.wav      inimigo derrotado
+chefe.wav        Guardião de Pedra derrotado
+vitoria.wav      vitória
+derrota.wav      derrota
+cristal.wav      pegar cristal de mana
+vida.wav         ganhar vida extra
+mola.wav         runa de impulso (mola)
+desmoronar.wav   piso começando a desmoronar
+checkpoint.wav   acender vela
+chave.wav        pegar a chave
+bau.wav          abrir o baú
+alavanca.wav     puxar a alavanca
+fogo.wav         jato de fogo acendendo
+pedra.wav        estalactite se quebrando no chão
 
 Sugestões de sites gratuitos: kenney.nl (Audio), opengameart.org, freesound.org, sfxr.me (gera efeitos)

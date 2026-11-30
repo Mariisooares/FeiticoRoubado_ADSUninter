@@ -1,28 +1,27 @@
-"""Configurações gerais do jogo: tamanho da janela, física e cores."""
-
 TITULO = "O Feitiço Roubado"
-TILE = 48                 # tamanho de cada bloco do mapa, em pixels
-LARGURA = 960             # 20 blocos
-ALTURA = 528              # 11 blocos
+TILE = 48
+LARGURA = 960
+ALTURA = 528
 FPS = 60
 
-# Fonte com "cara" medieval; se não existir no PC, o pygame usa a padrão
 FONTE = "georgia,palatinolinotype,bookantiqua,timesnewroman"
 
-# Física do jogador (valores por quadro, a 60 FPS)
 GRAVIDADE = 0.8
 VEL_JOGADOR = 4.5
 FORCA_PULO = -15
+FORCA_MOLA = -22
 VEL_MAX_QUEDA = 14
 
-# Regras
+CORACOES = 3
 VIDAS_INICIAIS = 3
-TEMPO_TOTAL = 6 * 60          # segundos até o amanhecer
-RECARGA_FEITICO = 22          # quadros entre um feitiço e outro
+VIDAS_MAX = 5
+TEMPO_TOTAL = 10 * 60
+RECARGA_FEITICO = 22
 VEL_FEITICO = 9
-FRAMES_INVENCIVEL = 90        # tempo piscando depois de levar dano
+FRAMES_INVENCIVEL = 90
+CRISTAIS_POR_VIDA = 30
+ALCANCE_PLATAFORMA = 5 * TILE
 
-# Cores
 BRANCO = (255, 255, 255)
 PRETO = (0, 0, 0)
 DOURADO = (240, 200, 90)
@@ -33,3 +32,5 @@ COR_CHAPEU = (60, 40, 120)
 COR_PELE = (240, 205, 170)
 COR_FEITICO = (120, 220, 255)
 COR_FOGO = (255, 120, 40)
+COR_CRISTAL = (110, 240, 210)
+COR_LAVA = (255, 110, 30)
