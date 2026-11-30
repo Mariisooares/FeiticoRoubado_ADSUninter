@@ -1,11 +1,3 @@
-"""O mistério: suspeitos, tipos de pista e sorteio de cada partida.
-
-A cada partida o jogo sorteia:
-  1. o culpado, entre os 5 suspeitos;
-  2. quais 3 tipos de pista vão aparecer (um por sala), escolhidos de forma
-     que as 3 pistas JUNTAS apontem para um único suspeito;
-  3. qual texto descreve cada pista.
-"""
 import random
 from itertools import combinations
 
@@ -31,14 +23,7 @@ SUSPEITOS = [
      "pistas": {"cera": "vermelha", "mao": "direita", "vestigio": "cinzas de sálvia",
                 "perfume": "enxofre", "pegada": "botas de couro", "familiar": "corvo"}},
 ]
-# Cada característica é compartilhada por 2 ou 3 suspeitos: nenhuma pista,
-# sozinha, revela o culpado. É preciso cruzar as pistas.
 
-# Para cada tipo de pista:
-#   "ficha"  -> linha mostrada no cartão do suspeito
-#   "resumo" -> linha anotada no caderno de investigação
-#   "textos" -> descrições possíveis quando a pista é encontrada
-# {v} é o valor da pista, {lugar} é o ponto da sala e {detalhe} é usado no familiar.
 TIPOS_PISTA = {
     "cera": {
         "ficha": "Lacre: cera {v}",
@@ -95,7 +80,6 @@ TIPOS_PISTA = {
     },
 }
 
-# Como cada familiar aparece no texto da pista
 DETALHES_FAMILIAR = {
     "corvo": "penas negras de corvo",
     "gato": "pelos de gato",
@@ -105,19 +89,16 @@ PISTAS_POR_PARTIDA = 3
 
 
 def suspeitos_compativeis(tipos, culpado):
-    """Suspeitos que combinam com o culpado em todos os tipos de pista dados."""
     return [s for s in SUSPEITOS
             if all(s["pistas"][t] == culpado["pistas"][t] for t in tipos)]
 
 
 def combinacoes_validas(culpado):
-    """Grupos de 3 tipos de pista que, juntos, só servem para o culpado."""
     return [grupo for grupo in combinations(TIPOS_PISTA, PISTAS_POR_PARTIDA)
             if len(suspeitos_compativeis(grupo, culpado)) == 1]
 
 
 def ficha(suspeito, tipos):
-    """Linhas do cartão do suspeito, só com os tipos de pista já descobertos."""
     return [TIPOS_PISTA[t]["ficha"].format(v=suspeito["pistas"][t]) for t in tipos]
 
 
@@ -125,7 +106,7 @@ class Misterio:
     def __init__(self):
         self.culpado = random.choice(SUSPEITOS)
         tipos = list(random.choice(combinacoes_validas(self.culpado)))
-        random.shuffle(tipos)                  # sorteia em qual sala cada pista aparece
+        random.shuffle(tipos)                  
         self.tipos_por_sala = tipos
         self.textos_por_sala = [random.choice(TIPOS_PISTA[t]["textos"]) for t in tipos]
         self.encontradas = []                  # tipos de pista já descobertos

@@ -150,7 +150,6 @@ class Fase:
             tela.blit(self.imagem_fundo, (0, 0))
             return
         tela.blit(self.fundo, (0, 0))
-        # colunas e janelas que andam mais devagar que o cenário (efeito parallax)
         cor_coluna = ajustar_cor(self.cor_fundo, 0.7)
         for i in range(self.largura_px // 220 + 2):
             x = int(i * 220 - cam_x * 0.4)

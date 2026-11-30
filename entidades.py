@@ -1,8 +1,3 @@
-"""Personagens e objetos do jogo: jogador, inimigos, feitiços, pista e porta.
-
-Cada classe tenta carregar uma imagem da pasta "imagens"; se não encontrar,
-desenha uma versão provisória com formas geométricas.
-"""
 import math
 
 import pygame
@@ -12,8 +7,6 @@ from recursos import carregar_imagem
 
 
 def mover_e_colidir(ent, solidos):
-    """Move a entidade no eixo X e depois no Y, empurrando-a para fora dos blocos.
-    Retorna True se ela bateu numa parede no eixo X."""
     bateu_parede = False
     ent.x += ent.vx
     ent.rect.x = round(ent.x)
@@ -47,7 +40,7 @@ def desenhar_imagem(tela, imagem, rect, virar=False):
     tela.blit(imagem, rect)
 
 
-# ---------------------------------------------------------------- jogador
+# -- jogador --
 class Jogador:
     LARGURA, ALTURA = 32, 44
 
@@ -97,7 +90,6 @@ class Jogador:
         return False
 
     def soltar_pulo(self):
-        # soltar o botão cedo deixa o pulo mais baixo
         if self.vy < -5:
             self.vy = -5
 
@@ -135,14 +127,14 @@ class Jogador:
         pygame.draw.circle(tela, COR_FEITICO, (cajado_x, r.y + 8), 5)
 
 
-# ---------------------------------------------------------------- feitiços
+# -- feitiços --
 class Projetil:
     def __init__(self, x, y, vx, dono):
         self.rect = pygame.Rect(0, 0, 14, 14)
         self.rect.center = (x, y)
         self.x = float(self.rect.x)
         self.vx = vx
-        self.dono = dono          # "jogador" ou "inimigo"
+        self.dono = dono          
         self.vida = 70
         self.ativo = True
 
@@ -163,7 +155,7 @@ class Projetil:
         pygame.draw.circle(tela, BRANCO, (cx, cy), 4)
 
 
-# ---------------------------------------------------------------- inimigos
+# -- inimigos --
 class Inimigo:
     VIDA_MAX = 1
     COR = (200, 60, 60)
@@ -189,7 +181,6 @@ class Inimigo:
 
 
 class Diabrete(Inimigo):
-    """Anda de um lado para o outro e vira ao achar parede ou beirada."""
     VIDA_MAX = 2
     COR = (200, 60, 60)
 
@@ -225,7 +216,6 @@ class Diabrete(Inimigo):
 
 
 class Morcego(Inimigo):
-    """Voa em ondas em volta do ponto onde nasceu."""
     VIDA_MAX = 1
     COR = (90, 70, 120)
 
@@ -256,7 +246,6 @@ class Morcego(Inimigo):
 
 
 class Gargula(Inimigo):
-    """Fica parada e cospe fogo quando o jogador chega perto."""
     VIDA_MAX = 4
     COR = (130, 130, 140)
     INTERVALO = 110
@@ -294,7 +283,7 @@ class Gargula(Inimigo):
         pygame.draw.circle(tela, brilho, (r.centerx + 6, r.y + 18), 4)
 
 
-# ---------------------------------------------------------------- objetos
+# -- objetos --
 class Pista:
     def __init__(self, centro_x, centro_y):
         self.rect = pygame.Rect(0, 0, 28, 28)

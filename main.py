@@ -1,9 +1,3 @@
-"""O Feitiço Roubado - demo de jogo 2D feito em Python com Pygame.
-
-Estados do jogo:
-    menu -> historia -> jogando (3 salas) -> acusacao -> vitoria / derrota
-    Durante o jogo: "pista" (mostra a pista encontrada) e "pausa".
-"""
 import random
 
 import pygame
@@ -15,11 +9,11 @@ from misterio import SUSPEITOS, Misterio, ficha
 from recursos import Sons, carregar_imagem
 
 HISTORIA = (
-    "Na véspera da coroação do jovem rei Theodric, o Grimório das Sete Chamas foi roubado da Academia Arcana de Valdris."
-    " Sem ele, o feitiço que protege o reino se desfaz ao amanhecer.",
+    "Na véspera da coroação do jovem rei Theodric, o Grimório das Sete Chamas foi roubado da Academia Arcana de Valdris.",
+    "Sem ele, o feitiço que protege o reino se desfaz ao amanhecer.",
     
-    "Você, aprendiz de mago e investigador da Ordem, deve vasculhar a Biblioteca, a Masmorra e a Torre em busca de pistas."
-    " Depois, acuse o traidor diante do Conselho.",
+    "Você, aprendiz de mago e investigador da Ordem, deve vasculhar a Biblioteca, a Masmorra e a Torre em busca de pistas.",
+    "Depois, acuse o traidor diante do Conselho.",
     "Cinco suspeitos. Uma noite. Nenhum erro permitido.",
 )
 
@@ -38,7 +32,7 @@ class Jogo:
         try:
             pygame.mixer.init()
         except pygame.error:
-            pass  # PC sem som: o jogo roda mudo
+            pass  
         self.tela = pygame.display.set_mode((LARGURA, ALTURA))
         pygame.display.set_caption(TITULO)
         self.relogio = pygame.time.Clock()
@@ -56,10 +50,10 @@ class Jogo:
         self.rodando = True
         self.fundo_menu = self.criar_fundo_menu()
         self.particulas = [self.nova_particula(True) for _ in range(70)]
-        self.efeitos = []      # faíscas quando um inimigo é derrotado
+        self.efeitos = []     
         self.camera_x = 0
 
-    # ------------------------------------------------------------ partida
+    # -- partida --
     def novo_jogo(self):
         self.misterio = Misterio()
         self.tempo_restante = TEMPO_TOTAL
@@ -109,19 +103,19 @@ class Jogo:
     def acusar(self):
         acusado = SUSPEITOS[self.selecionado]
         if self.misterio.acusar(acusado):
-            self.fim_de_jogo(True, f"{acusado['nome']} confessou o roubo! O Grimório das Sete "
-                                   "Chamas voltou à Academia e o reino está protegido.")
+            self.fim_de_jogo(True, f"{acusado['nome']} confessou o roubo! "
+                                   "O Grimório das Sete Chamas voltou à Academia e o reino está protegido.")
         else:
             culpado = self.misterio.culpado["nome"]
-            self.fim_de_jogo(False, f"Você acusou {acusado['nome']} injustamente... O verdadeiro "
-                                    f"culpado era {culpado}, que fugiu com o grimório.")
+            self.fim_de_jogo(False, f"Você acusou {acusado['nome']} injustamente...  "
+                                    f"O verdadeiro culpado era {culpado}, que fugiu com o grimório.")
 
     def fim_de_jogo(self, venceu, motivo):
         self.estado = "vitoria" if venceu else "derrota"
         self.motivo = motivo
         self.sons.tocar("vitoria" if venceu else "derrota")
 
-    # ------------------------------------------------------------ laço principal
+    
     def executar(self):
         while self.rodando:
             dt = self.relogio.tick(FPS) / 1000
@@ -192,7 +186,7 @@ class Jogo:
             elif tecla == pygame.K_ESCAPE:
                 self.rodando = False
 
-    # ------------------------------------------------------------ atualização
+    
     def atualizar(self, dt):
         for p in self.particulas:
             p["y"] -= p["vel"]
@@ -205,14 +199,13 @@ class Jogo:
         self.tempo_restante -= dt
         if self.tempo_restante <= 0:
             self.tempo_restante = 0
-            self.fim_de_jogo(False, "O sol nasceu... O feitiço de proteção se desfez e o "
-                                    "ladrão escapou com o grimório.")
+            self.fim_de_jogo(False, "O sol nasceu... O feitiço de proteção se desfez e o ladrão escapou com o grimório.")
             return
 
         fase, jogador = self.fase, self.jogador
         jogador.atualizar(pygame.key.get_pressed(), fase.solidos)
 
-        if jogador.rect.top > ALTURA:     # caiu num abismo
+        if jogador.rect.top > ALTURA:     
             jogador.vidas -= 1
             self.sons.tocar("dano")
             jogador.reposicionar(*fase.inicio)
@@ -281,7 +274,7 @@ class Jogo:
                 "vel": random.uniform(0.3, 1.2), "raio": random.choice((1, 1, 2, 3)),
                 "cor": random.choice((DOURADO, COR_FEITICO, (200, 160, 255)))}
 
-    # ------------------------------------------------------------ desenho: utilidades
+    # -- desenho: utilidades --
     def escrever(self, texto, fonte, cor, pos, centro=True):
         superficie = fonte.render(texto, True, cor)
         ret = superficie.get_rect(center=pos) if centro else superficie.get_rect(topleft=pos)
@@ -345,7 +338,7 @@ class Jogo:
         pygame.draw.circle(self.tela, cor, (x + 5, y - 3), 6)
         pygame.draw.polygon(self.tela, cor, [(x - 11, y - 1), (x + 11, y - 1), (x, y + 11)])
 
-    # ------------------------------------------------------------ desenho: telas
+    # -- desenho: telas --
     def desenhar(self):
         telas = {
             "menu": self.desenhar_menu,
