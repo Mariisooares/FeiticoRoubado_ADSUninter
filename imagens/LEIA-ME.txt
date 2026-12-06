@@ -13,7 +13,7 @@ pedra.png              18 x 18   (pedra arremessada pelo chefe)
 pista.png              28 x 28
 bau.png                40 x 32   (baú fechado)
 bau_aberto.png         40 x 32
-chave.png              30 x 16
+chave.png              28 x 20
 cristal.png            18 x 22
 vela.png               20 x 40   (apagada)
 vela_acesa.png         20 x 40

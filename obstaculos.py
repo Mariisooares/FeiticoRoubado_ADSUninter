@@ -195,7 +195,7 @@ class Chave:
         self.rect = pygame.Rect(0, 0, 30, 16)
         self.rect.center = (centro_x, centro_y)
         self.coletada = False
-        self.imagem = carregar_imagem("chave.png", (30, 16))
+        self.imagem = carregar_imagem("chave.png", (28, 20))
 
     def desenhar(self, tela, cam, tempo):
         if self.coletada:
@@ -203,7 +203,7 @@ class Chave:
         r = na_tela(self.rect, cam).move(0, math.sin(tempo * 0.08) * 4)
         desenhar_brilho(tela, r.center, 30, (90, 75, 20))
         if self.imagem:
-            tela.blit(self.imagem, r)
+            tela.blit(self.imagem, self.imagem.get_rect(center=r.center))
             return
         desenhar_icone_chave(tela, r.x, r.y, DOURADO)
 
