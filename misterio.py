@@ -106,7 +106,7 @@ class Misterio:
     def __init__(self):
         self.culpado = random.choice(SUSPEITOS)
         tipos = list(random.choice(combinacoes_validas(self.culpado)))
-        random.shuffle(tipos)                  
+        random.shuffle(tipos)
         self.tipos_por_sala = tipos
         self.textos_por_sala = [random.choice(TIPOS_PISTA[t]["textos"]) for t in tipos]
         self.encontradas = []
