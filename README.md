@@ -1,5 +1,7 @@
 # O Feitiço Roubado
 
+Repositório: https://github.com/Mariisooares/FeiticoRoubado_ADSUninter
+
 Jogo 2D de plataforma com investigação, feito em Python com Pygame. 
 
 Na véspera da coroação do jovem rei Theodric, o **Grimório das Sete Chamas** foi roubado da Academia Arcana de Valdris. 
@@ -229,7 +231,8 @@ Dê dois cliques no `build.bat` (ou rode-o no terminal). Ele:
 
 1. gera `dist\FeiticoRoubado.exe` com o PyInstaller (`--onefile`, tudo num único .exe);
 2. copia as pastas `imagens\` e `sons\` para o lado do .exe, mantendo a mesma hierarquia de pastas do projeto;
-3. cria o `FeiticoRoubado.zip` (exe + assets), que é o arquivo de entrega.
+3. copia também o `LEIA-ME.txt`, este `README.md` e a pasta `docs\` (imagens do README);
+4. cria o `FeiticoRoubado.zip` (exe + assets + documentação), que é o arquivo de entrega.
 
 O mesmo resultado pode ser obtido à mão, no CMD aberto na pasta do projeto:
 
@@ -262,6 +265,7 @@ sons/              efeitos e músicas (LEIA-ME.txt lista os arquivos)
 docs/              capturas de tela usadas neste README
 build.bat          gera o .exe e o ZIP de entrega
 requirements.txt   dependências
+LEIA-ME.txt        instruções rápidas que vão dentro do ZIP de entrega
 DESIGN.md          documento de design do jogo
 ```
 

@@ -1,0 +1,31 @@
+O FEITIÇO ROUBADO
+Trabalho da disciplina Linguagem de Programação Aplicada (Uninter, ADS, 2026)
+Autora: Mariana Soares
+
+Repositório (código-fonte e README completo, com imagens):
+https://github.com/Mariisooares/FeiticoRoubado_ADSUninter
+
+
+COMO JOGAR
+Dê dois cliques em FeiticoRoubado.exe.
+As pastas "imagens" e "sons" precisam ficar ao lado do executável.
+
+
+CONTROLES
+Setas ou A / D ............... Mover
+Espaço, W ou seta para cima .. Pular (segurar = pulo mais alto)
+Z ............................ Lançar feitiço
+E ............................ Examinar pista / abrir baú / puxar alavanca / abrir porta
+ESC .......................... Pausar (na pausa, M volta ao menu)
+Enter ........................ Avançar telas e confirmar a acusação
+
+
+OBJETIVO
+Atravesse as 3 salas (Biblioteca, Masmorra e Torre), encontre uma pista em cada uma
+e, no Salão do Conselho, acuse quem roubou o grimório antes do amanhecer (10 minutos).
+
+Vitória: passar pelas 3 salas e acusar o suspeito certo.
+Derrota: perder todas as vidas, o tempo acabar ou acusar o suspeito errado.
+
+O README.md desta pasta traz a explicação completa do jogo e do código
+(fica melhor no link do repositório acima, onde aparece formatado).
