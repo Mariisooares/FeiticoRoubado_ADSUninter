@@ -9,7 +9,7 @@ inimigos, encontra uma pista em cada uma e, no fim, acusa o traidor diante do Co
 
 O culpado e as pistas são sorteados a cada partida.
 
-Trabalho da disciplina **Lógica de Programação Aplicada** (Uninter, ADS, 2026).
+Trabalho da disciplina **Linguagem de Programação Aplicada** (Uninter, ADS, 2026).
 
 ![Tela inicial do jogo](docs/menu.png)
 
@@ -227,11 +227,25 @@ formas geométricas. O mesmo vale para os sons. Os caminhos são relativos à pa
 
 Dê dois cliques no `build.bat` (ou rode-o no terminal). Ele:
 
-1. gera `dist\FeiticoRoubado.exe` com o PyInstaller;
-2. copia as pastas `imagens\` e `sons\` para o lado do .exe;
-3. cria o `FeiticoRoubado.zip`, que é o arquivo de entrega.
+1. gera `dist\FeiticoRoubado.exe` com o PyInstaller (`--onefile`, tudo num único .exe);
+2. copia as pastas `imagens\` e `sons\` para o lado do .exe, mantendo a mesma hierarquia de pastas do projeto;
+3. cria o `FeiticoRoubado.zip` (exe + assets), que é o arquivo de entrega.
 
-O antivírus pode travar o .exe recém-criado por alguns segundos; por isso o script tenta criar o ZIP até 20 vezes.
+O mesmo resultado pode ser obtido à mão, no CMD aberto na pasta do projeto:
+
+```bat
+pyinstaller --onefile --windowed --name FeiticoRoubado main.py
+xcopy /E /I imagens dist\imagens
+xcopy /E /I sons dist\sons
+```
+
+- `--windowed` evita que uma janela preta do CMD abra junto com o jogo. Se o .exe der erro, o PyInstaller mostra a
+  mensagem numa janela; para ver o erro no terminal, rode `python main.py` ou gere o .exe sem `--windowed` e execute-o
+  pelo CMD.
+- As imagens e os sons não entram no .exe. Como o código monta os caminhos a partir da pasta onde está o .exe (caminho
+  relativo), basta que `imagens\` e `sons\` fiquem ao lado dele.
+- O antivírus pode travar (ou até remover) o .exe recém-criado. Por isso o script tenta criar o ZIP até 20 vezes. Se o
+  .exe sumir da pasta `dist`, libere-o no antivírus e gere de novo.
 
 ## Estrutura do projeto
 
