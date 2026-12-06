@@ -1,10 +1,13 @@
 # O Feitiço Roubado
 
-Jogo 2D de plataforma com investigação, feito em Python com Pygame. Na véspera da coroação do jovem rei Theodric, o
-**Grimório das Sete Chamas** foi roubado da Academia Arcana de Valdris. Sem ele, o feitiço que protege o reino se desfaz
-ao amanhecer. O jogador é um aprendiz de mago e investigador da Ordem: atravessa três salas cheias de armadilhas e
-inimigos, encontra uma pista em cada uma e, no fim, acusa o traidor diante do Conselho. O culpado e as pistas são
-sorteados a cada partida.
+Jogo 2D de plataforma com investigação, feito em Python com Pygame. 
+
+Na véspera da coroação do jovem rei Theodric, o **Grimório das Sete Chamas** foi roubado da Academia Arcana de Valdris. 
+Sem ele, o feitiço que protege o reino se desfaz ao amanhecer. 
+O jogador é um aprendiz de mago e investigador da Ordem: atravessa três salas cheias de armadilhas e
+inimigos, encontra uma pista em cada uma e, no fim, acusa o traidor diante do Conselho. 
+
+O culpado e as pistas são sorteados a cada partida.
 
 Trabalho da disciplina **Lógica de Programação Aplicada** (Uninter, ADS, 2026).
 
