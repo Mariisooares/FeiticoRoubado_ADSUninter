@@ -1,15 +1,15 @@
 Coloque aqui os sons do jogo (opcional). Sem eles, o jogo roda mudo.
 
 musica.ogg       música de fundo (toca em loop)
-chefe.ogg        música da luta contra o Guardião de Pedra (loop)
+chefe.mp3        música da luta contra o Guardião de Pedra (loop)
 pulo.wav         pulo
 feitico.wav      lançar feitiço
 dano.wav         jogador levou dano
 pista.wav        pista encontrada
 inimigo.wav      inimigo derrotado
 chefe.wav        Guardião de Pedra derrotado
-vitoria.wav      vitória
-derrota.wav      derrota
+vitoria.ogg      música da tela de vitória (substitui a música de fundo)
+derrota.ogg      derrota
 cristal.wav      pegar cristal de mana
 vida.wav         ganhar vida extra
 mola.wav         runa de impulso (mola)

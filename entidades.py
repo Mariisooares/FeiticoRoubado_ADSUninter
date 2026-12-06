@@ -379,10 +379,12 @@ class Armadura(Inimigo):
         self.direcao = 1
         self.estado = "patrulha"
         self.timer = 0
-        self.imagem = carregar_imagem("armadura.png", (36, 46))
+        self.imagem = carregar_imagem("armadura.png", (48, 46))
+        self.tempo = 0
 
     def atualizar(self, solidos, jogador, projeteis):
         super().atualizar(solidos, jogador, projeteis)
+        self.tempo += 1
         self.vy = min(self.vy + GRAVIDADE, VEL_MAX_QUEDA)
         dx = jogador.rect.centerx - self.rect.centerx
         dy = abs(jogador.rect.centery - self.rect.centery)
@@ -417,7 +419,13 @@ class Armadura(Inimigo):
         if self.estado == "preparando":
             r = r.move((self.timer % 4) - 2, 0)
         if self.imagem:
-            desenhar_imagem(tela, self.imagem, r, virar=self.direcao < 0)
+            if self.vx:
+                r = r.move(0, -abs(int(math.sin(self.tempo * 0.25) * 3)))
+            imagem = pygame.transform.flip(self.imagem, self.direcao < 0, False)
+            if self.piscar:
+                imagem.fill((120, 120, 120), special_flags=pygame.BLEND_RGB_ADD)
+            tela.blit(imagem, imagem.get_rect(midbottom=r.midbottom))
+            lanca_x = r.centerx + self.direcao * 14
         else:
             cor = self.cor()
             escuro = (95, 102, 115)
@@ -429,12 +437,13 @@ class Armadura(Inimigo):
             pygame.draw.polygon(tela, (170, 40, 40), [(r.centerx - 4, r.y), (r.centerx + 4, r.y),
                                                       (r.centerx - self.direcao * 10, r.y - 10)])
             lanca_x = r.centerx + self.direcao * 22
-            pygame.draw.line(tela, (120, 90, 60), (lanca_x, r.y + 30), (lanca_x + self.direcao * 14, r.y + 30), 4)
-            pygame.draw.polygon(tela, (210, 210, 220), [(lanca_x + self.direcao * 14, r.y + 24),
-                                                        (lanca_x + self.direcao * 26, r.y + 30),
-                                                        (lanca_x + self.direcao * 14, r.y + 36)])
+        pygame.draw.line(tela, (120, 90, 60), (lanca_x, r.y + 30), (lanca_x + self.direcao * 14, r.y + 30), 4)
+        pygame.draw.polygon(tela, (210, 210, 220), [(lanca_x + self.direcao * 14, r.y + 24),
+                                                    (lanca_x + self.direcao * 26, r.y + 30),
+                                                    (lanca_x + self.direcao * 14, r.y + 36)])
         if self.estado in ("preparando", "investida"):
-            pygame.draw.circle(tela, (255, 60, 30), (r.centerx + self.direcao * 6, r.y + 7), 3)
+            olho_y = r.y + (17 if self.imagem else 7)
+            pygame.draw.circle(tela, (255, 60, 30), (r.centerx + self.direcao * 6, olho_y), 3)
 
 
 class Golem(Inimigo):
@@ -450,7 +459,7 @@ class Golem(Inimigo):
         self.ataques = 0
         self.direcao = -1
         self.tempo = 0
-        self.imagem = carregar_imagem("golem.png", (64, 80))
+        self.imagem = carregar_imagem("golem.png", (80, 80))
 
     def furioso(self):
         return self.vida <= self.VIDA_MAX // 2
@@ -490,7 +499,15 @@ class Golem(Inimigo):
     def desenhar(self, tela, cam):
         r = na_tela(self.rect, cam)
         if self.imagem:
-            desenhar_imagem(tela, self.imagem, r, virar=self.direcao < 0)
+            imagem = pygame.transform.flip(self.imagem, self.direcao < 0, False)
+            if self.piscar:
+                imagem.fill((120, 120, 120), special_flags=pygame.BLEND_RGB_ADD)
+            elif not self.ativo:
+                imagem.fill((110, 110, 120), special_flags=pygame.BLEND_RGB_MULT)
+            elif self.furioso():
+                imagem.fill((255, 140, 130), special_flags=pygame.BLEND_RGB_MULT)
+            passo = abs(int(math.sin(self.tempo * 0.15) * 4)) if self.vx else 0
+            tela.blit(imagem, imagem.get_rect(midbottom=(r.centerx, r.bottom - passo)))
             return
         cor = self.cor()
         escuro = (85, 78, 72)

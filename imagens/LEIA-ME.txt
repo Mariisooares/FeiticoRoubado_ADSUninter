@@ -7,8 +7,8 @@ diabrete.png           36 x 36   (olhando para a direita)
 morcego.png            34 x 22
 gargula.png            40 x 44   (olhando para a direita)
 fantasma.png           34 x 40   (olhando para a direita)
-armadura.png           36 x 46   (olhando para a direita)
-golem.png              64 x 80   (chefe, olhando para a direita)
+armadura.png           48 x 46   (olhando para a direita; a lança é desenhada pelo código)
+golem.png              80 x 80   (chefe, olhando para a direita)
 pedra.png              18 x 18   (pedra arremessada pelo chefe)
 pista.png              28 x 28
 bau.png                40 x 32   (baú fechado)

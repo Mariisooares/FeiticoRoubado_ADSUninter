@@ -200,8 +200,11 @@ class Jogo:
     def fim_de_jogo(self, venceu, motivo):
         self.estado = "vitoria" if venceu else "derrota"
         self.motivo = motivo
-        self.sons.tocar_musica("musica.ogg")
-        self.sons.tocar("vitoria" if venceu else "derrota")
+        if venceu:
+            self.sons.tocar_musica("vitoria.ogg")
+        else:
+            self.sons.tocar_musica("musica.ogg")
+            self.sons.tocar("derrota")
 
     def executar(self):
         while self.rodando:
@@ -275,6 +278,7 @@ class Jogo:
         elif self.estado in ("vitoria", "derrota"):
             if confirmar:
                 self.estado = "menu"
+                self.sons.tocar_musica("musica.ogg")
             elif tecla == pygame.K_ESCAPE:
                 self.rodando = False
 
@@ -310,7 +314,7 @@ class Jogo:
         fase.inimigos = [i for i in fase.inimigos if i.vida > 0]
 
         if fase.chefe_vivo() and fase.chefe.ativo:
-            self.sons.tocar_musica("chefe.ogg")
+            self.sons.tocar_musica("chefe.mp3")
         fase.porta.aberta = fase.pista.coletada and not fase.chefe_vivo()
 
         for e in self.efeitos:
