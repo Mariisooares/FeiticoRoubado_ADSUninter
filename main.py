@@ -36,6 +36,9 @@ class Jogo:
             pass
         self.tela = pygame.display.set_mode((LARGURA, ALTURA))
         pygame.display.set_caption(TITULO)
+        icone = carregar_imagem("mago.png", (32, 32))
+        if icone:
+            pygame.display.set_icon(icone)
         self.relogio = pygame.time.Clock()
         self.fonte_titulo = pygame.font.SysFont(FONTE, 60, bold=True)
         self.fonte_grande = pygame.font.SysFont(FONTE, 34, bold=True)

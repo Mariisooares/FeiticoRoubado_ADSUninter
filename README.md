@@ -8,7 +8,7 @@ sorteados a cada partida.
 
 Trabalho da disciplina **Lógica de Programação Aplicada** (Uninter, ADS, 2026).
 
-![Masmorra das Relíquias: lava, jato de fogo, cristais e a vela acesa](docs/masmorra.png)
+![Tela inicial do jogo](docs/menu.png)
 
 ## Funcionalidades
 
@@ -24,6 +24,7 @@ Trabalho da disciplina **Lógica de Programação Aplicada** (Uninter, ADS, 2026
 - Limite de tempo: 10 minutos até o amanhecer.
 - Imagens e sons opcionais: se um arquivo faltar, o jogo desenha o elemento com formas geométricas ou fica sem aquele som.
 - Geração de um executável (.exe) e de um ZIP para entrega com um clique.
+- Ícone da janela com o mago do jogo.
 
 ## Tecnologias
 
@@ -103,6 +104,8 @@ preciso derrotar o chefe).
 | Biblioteca Proibida | Livros voadores (plataformas móveis), piso que desmorona, runa de impulso (mola), espinhos, diabretes, morcegos | Puxar a alavanca ao lado do portão de ferro para abrir caminho até a porta |
 | Masmorra das Relíquias | Lava, pedras sobre a lava, estalactites, jatos de fogo, elevador mágico, armadura viva, fantasma, gárgula | Achar a chave para abrir o baú da pista |
 | Torre do Observatório | Escalada, piso que desmorona sobre o abismo, livro voador, mola até o topo, fantasma, armadura | Derrotar o Guardião de Pedra para liberar a porta |
+
+![Masmorra das Relíquias: lava, jato de fogo, cristais e a vela acesa](docs/masmorra.png)
 
 ### Inimigos
 
